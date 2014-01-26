@@ -10,7 +10,7 @@
 Summary: System for layout and rendering of internationalized text
 Name: pango
 Version: 1.34.1
-Release: 3%{?dist}
+Release: 5%{?dist}
 License: LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/pango
@@ -140,6 +140,12 @@ fi
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.34.1-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.34.1-4
+- Mass rebuild 2013-12-27
+
 * Fri Sep 20 2013 Akira TAGOH <tagoh@redhat.com> - 1.34.1-3
 - Fix the strict aliasing warnings (#884136)
 
