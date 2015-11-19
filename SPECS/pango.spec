@@ -9,20 +9,14 @@
 
 Summary: System for layout and rendering of internationalized text
 Name: pango
-Version: 1.34.1
-Release: 5%{?dist}
+Version: 1.36.8
+Release: 2%{?dist}
 License: LGPLv2+
 Group: System Environment/Libraries
 #VCS: git:git://git.gnome.org/pango
-Source: http://download.gnome.org/sources/pango/1.34/pango-%{version}.tar.xz
+Source: http://download.gnome.org/sources/pango/1.36/pango-%{version}.tar.xz
 URL: http://www.pango.org
-Patch0: %{name}-fix-strict-aliasing-warning.patch
 
-Requires: glib2 >= %{glib2_version}
-Requires: freetype >= %{freetype_version}
-Requires: freetype >= %{freetype_version}
-Requires: cairo >= %{cairo_version}
-Requires: libthai >= %{libthai_version}
 BuildRequires: glib2-devel >= %{glib2_version}
 BuildRequires: pkgconfig >= %{pkgconfig_version}
 BuildRequires: freetype-devel >= %{freetype_version}
@@ -35,6 +29,13 @@ BuildRequires: gobject-introspection-devel
 BuildRequires: cairo-gobject-devel
 # Bootstrap requirements
 BuildRequires: gnome-common intltool gtk-doc
+BuildRequires: help2man
+
+Requires: glib2%{?_isa} >= %{glib2_version}
+Requires: freetype%{?_isa} >= %{freetype_version}
+Requires: fontconfig%{?_isa} >= %{fontconfig_version}
+Requires: cairo%{?_isa} >= %{cairo_version}
+Requires: libthai%{?_isa} >= %{libthai_version}
 
 %description
 Pango is a library for laying out and rendering of text, with an emphasis
@@ -52,26 +53,40 @@ quality text handling and graphics rendering.
 Summary: Development files for pango
 Group: Development/Libraries
 Requires: pango%{?_isa} = %{version}-%{release}
-Requires: glib2-devel >= %{glib2_version}
-Requires: freetype-devel >= %{freetype_version}
-Requires: fontconfig-devel >= %{fontconfig_version}
-Requires: cairo-devel >= %{cairo_version}
+Requires: glib2-devel%{?_isa} >= %{glib2_version}
+Requires: freetype-devel%{?_isa} >= %{freetype_version}
+Requires: fontconfig-devel%{?_isa} >= %{fontconfig_version}
+Requires: cairo-devel%{?_isa} >= %{cairo_version}
 
 %description devel
 The pango-devel package includes the header files and developer documentation
 for the pango package.
 
+%package tests
+Summary: Tests for the %{name} package
+Group: Development/Libraries
+Requires: %{name}%{?_isa} = %{version}-%{release}
+
+%description tests
+The %{name}-tests package contains tests that can be used to verify
+the functionality of the installed %{name} package.
+
+
 %prep
 %setup -q -n pango-%{version}
-%patch0 -p1 -b .0-gcc-warn
 
 %build
+
+# Force regeneration of the man page
+rm pango-view/pango-view.1.in
 
 # We try hard to not link to libstdc++
 (if ! test -x configure; then NOCONFIGURE=1 ./autogen.sh; CONFIGFLAGS=--enable-gtk-doc; fi;
  %configure $CONFIGFLAGS \
           --enable-doc-cross-references \
-          --with-included-modules=basic-fc )
+          --with-included-modules=basic-fc \
+          --enable-installed-tests
+)
 make %{?_smp_mflags} V=1
 
 
@@ -139,7 +154,20 @@ fi
 %{_datadir}/gir-1.0/PangoXft-1.0.gir
 
 
+%files tests
+%{_libexecdir}/installed-tests/%{name}
+%{_datadir}/installed-tests
+
+
 %changelog
+* Thu May 14 2015 Matthias Clasen <mclasen@redhat.com> - 1.36.8-2
+- Regenerate man page for pango-view
+- Related: #1174436
+
+* Mon Sep 22 2014 Kalev Lember <kalevlember@gmail.com> - 1.36.8-1
+- Update to 1.36.8
+- Resolves: #1174436
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.34.1-5
 - Mass rebuild 2014-01-24
 
