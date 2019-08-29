@@ -1,4 +1,4 @@
-%global glib2_version 2.33.12
+%global glib2_version 2.56.1
 %global freetype_version 2.1.5
 %global fontconfig_version 2.11.91
 %global cairo_version 1.12.10
@@ -9,12 +9,14 @@
 
 Name: pango
 Version: 1.42.4
-Release: 1%{?dist}
+Release: 5%{?dist}
 Summary: System for layout and rendering of internationalized text
 
 License: LGPLv2+
 URL: http://www.pango.org
 Source0: http://download.gnome.org/sources/%{name}/1.42/%{name}-%{version}.tar.xz
+Patch0: pango-fixes-get-variations-crash.patch
+Patch1: pango-fixes-bidi-crash.patch
 
 BuildRequires: pkgconfig(cairo) >= %{cairo_version}
 BuildRequires: pkgconfig(freetype2) >= %{freetype_version}
@@ -75,6 +77,8 @@ the functionality of the installed %{name} package.
 
 %prep
 %setup -q -n pango-%{version}
+%patch0 -p1 -b .crash
+%patch1 -p1 -b .bidi
 
 
 %build
@@ -128,6 +132,20 @@ fi
 
 
 %changelog
+* Tue Aug 20 2019 Peng Wu <pwu@redhat.com> - 1.42.4-5
+- Fixes crash in pango_fc_font_key_get_variations when key is null
+
+* Fri Aug 16 2019 Peng Wu <pwu@redhat.com> - 1.42.4-4
+- Fixes bidi crash
+- Security fix for CVE-2019-1010238
+- Resolves: #1738461
+
+* Mon Dec 17 2018 Ray Strode <rstrode@redhat.com> - 1.42.4-3
+- rebuild
+
+* Fri Dec 14 2018 Ray Strode <rstrode@redhat.com> - 1.42.4-2
+- rebuild
+
 * Fri Aug 31 2018 Peng Wu <pwu@redhat.com> - 1.42.4-1
 - Update to 1.42.4
 
