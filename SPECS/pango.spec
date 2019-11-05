@@ -9,7 +9,7 @@
 
 Name: pango
 Version: 1.42.4
-Release: 5%{?dist}
+Release: 6%{?dist}
 Summary: System for layout and rendering of internationalized text
 
 License: LGPLv2+
@@ -132,13 +132,18 @@ fi
 
 
 %changelog
-* Tue Aug 20 2019 Peng Wu <pwu@redhat.com> - 1.42.4-5
-- Fixes crash in pango_fc_font_key_get_variations when key is null
+* Tue Aug 20 2019 Peng Wu <pwu@redhat.com> - 1.42.4-6
+- Rebuild
+- Resolves: #1738462
 
-* Fri Aug 16 2019 Peng Wu <pwu@redhat.com> - 1.42.4-4
+* Fri Aug 16 2019 Peng Wu <pwu@redhat.com> - 1.42.4-5
 - Fixes bidi crash
 - Security fix for CVE-2019-1010238
-- Resolves: #1738461
+- Resolves: #1738462
+
+* Fri Apr 12 2019 Peng Wu <pwu@redhat.com> - 1.42.4-4
+- Fixes crash in pango_fc_font_key_get_variations when key is null
+- Resolves: #1685811
 
 * Mon Dec 17 2018 Ray Strode <rstrode@redhat.com> - 1.42.4-3
 - rebuild
