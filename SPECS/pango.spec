@@ -9,7 +9,7 @@
 
 Name: pango
 Version: 1.42.4
-Release: 6%{?dist}
+Release: 8%{?dist}
 Summary: System for layout and rendering of internationalized text
 
 License: LGPLv2+
@@ -17,6 +17,8 @@ URL: http://www.pango.org
 Source0: http://download.gnome.org/sources/%{name}/1.42/%{name}-%{version}.tar.xz
 Patch0: pango-fixes-get-variations-crash.patch
 Patch1: pango-fixes-bidi-crash.patch
+Patch2: pango-update-emoji-table.patch
+Patch3: pango-update-break-table.patch
 
 BuildRequires: pkgconfig(cairo) >= %{cairo_version}
 BuildRequires: pkgconfig(freetype2) >= %{freetype_version}
@@ -79,6 +81,8 @@ the functionality of the installed %{name} package.
 %setup -q -n pango-%{version}
 %patch0 -p1 -b .crash
 %patch1 -p1 -b .bidi
+%patch2 -p1 -b .emoji
+%patch3 -p1 -b .break
 
 
 %build
@@ -132,6 +136,14 @@ fi
 
 
 %changelog
+* Mon Jun  7 2021 Peng Wu <pwu@redhat.com> - 1.42.4-8
+- Update grapheme break
+- Resolves: #1963018
+
+* Fri May 21 2021 Peng Wu <pwu@redhat.com> - 1.42.4-7
+- Update emoji table
+- Resolves: #1963018
+
 * Tue Aug 20 2019 Peng Wu <pwu@redhat.com> - 1.42.4-6
 - Rebuild
 - Resolves: #1738462
