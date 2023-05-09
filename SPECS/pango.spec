@@ -9,12 +9,13 @@
 
 Name: pango
 Version: 1.48.7
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: System for layout and rendering of internationalized text
 
 License: LGPLv2+
 URL: http://www.pango.org
 Source0: https://download.gnome.org/sources/%{name}/1.48/%{name}-%{version}.tar.xz
+Patch0: pango-update-emoji.patch
 
 BuildRequires: pkgconfig(cairo) >= %{cairo_version}
 BuildRequires: pkgconfig(freetype2) >= %{freetype_version}
@@ -126,6 +127,11 @@ fi
 
 
 %changelog
+* Wed Nov  2 2022 Peng Wu <pwu@redhat.com> - 1.48.7-3
+- Update pango-emoji-table.h for emoji 14 support
+- Add pango-update-emoji.patch
+- Resolves: #2119674
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.48.7-2
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
